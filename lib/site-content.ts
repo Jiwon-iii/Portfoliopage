@@ -75,13 +75,15 @@ const FALLBACK_EXPERTISE: Expertise[] = [
     tags: ["Next.js", "TypeScript", "React", "MongoDB", "Supabase"],
   },
   {
-    ...placeholderMeta, _id: "fallback-ai", order: 1, image: null, relatedWorkIds: [], navLabel: "AI",
+    ...placeholderMeta, _id: "fallback-ai", order: 1,
+    // AI 분야 대표 사진 = 루플 AI 여행 경로 화면 (2026-11 바우처 최종 시연)
+    image: { url: "https://nv0xa5ktlyja0urf.public.blob.vercel-storage.com/portfolio/1796030054870-loople-5_route-3F5kQ2GFkWeDdOPl931cZ4AfKeyNNw.jpg", alt: "AI旅行ルート（午前・午後の日程と予約ボタン）" }, relatedWorkIds: [], navLabel: "AI",
     title: t("AI·추천 시스템 개발", "AI・推薦システム開発"),
     description: t(
-      "위치·인기·취향 유사도로 상품을 고르는 추천, LightGBM 랭킹 학습, 음성·손글씨(OCR) 상품 등록을 운영 중인 서비스에 붙여 왔습니다.",
-      "位置・人気・好みの近さで商品を並べる推薦、LightGBMによるランキング学習、音声や手書き（OCR）での商品登録を、運用中のサービスに組み込んできました。",
+      "직접 학습한 생성형 추천 AI(Qwen3-4B + QLoRA)와 LightGBM 랭킹으로 여행 경로·상품을 추천하고, 사투리에 맞춘 음성 인식·OCR 상품 등록과 LangGraph AI 에이전트를 운영 중인 쇼핑몰에 맞춰 설계·개발해 왔습니다.",
+      "自分たちで学習した生成型推薦AI（Qwen3-4B + QLoRA）とLightGBMのランキングで旅行ルートや商品を推薦し、方言に合わせた音声認識・OCRでの商品登録、LangGraphのAIエージェントを、運用中のECサイトに合わせて設計・開発してきました。",
     ),
-    tags: ["Python", "FastAPI", "LightGBM", "Whisper", "OCR"],
+    tags: ["Python", "FastAPI", "Qwen3 + QLoRA", "LightGBM", "Whisper", "LangGraph"],
   },
   {
     ...placeholderMeta, _id: "fallback-server", order: 2,
