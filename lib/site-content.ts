@@ -159,15 +159,15 @@ const CERTIFICATIONS: { date: string; name: ReturnType<typeof t>; kind: ReturnTy
 ]
 
 // ponytail: 특허도 자격증처럼 코드에 둠 (루플 프로젝트 출원 2건). 늘어나면 어드민 컬렉션으로.
-// 사진 = 출원번호통지서 윗부분. 접수번호·DAS접근코드·출원인 고객번호·대리인번호는 가림.
+// 사진 = 출원번호통지서 윗부분. 접수번호·DAS접근코드·출원인(회사명·고객번호)·대리인번호는 가림.
 const LOOPLE_WORK_ID = "6a0eed15ffbb9d72a43255c0"
 const PATENTS = [
   {
-    no: "10-2026-0168444", date: "2026.09.04", workId: LOOPLE_WORK_ID, image: "/images/patent-dp26-0064.jpg",
+    no: "10-2026-0168444", date: "2026.09.04", workId: LOOPLE_WORK_ID, image: "/images/patent-dp26-0064-v2.jpg",
     title: t("위치 기반 AI 상품 추천 및 구매 전환 관리 방법 및 시스템", "位置情報に基づくAI商品推薦および購買転換管理の方法とシステム"),
   },
   {
-    no: "10-2026-0168445", date: "2026.09.04", workId: LOOPLE_WORK_ID, image: "/images/patent-dp26-0065.jpg",
+    no: "10-2026-0168445", date: "2026.09.04", workId: LOOPLE_WORK_ID, image: "/images/patent-dp26-0065-v2.jpg",
     title: t("AI 기반 멀티모달 상품 등록 및 판매 운영 지원 방법 및 시스템", "AIによるマルチモーダル商品登録および販売運営支援の方法とシステム"),
   },
 ]
