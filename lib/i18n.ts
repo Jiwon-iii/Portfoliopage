@@ -69,6 +69,10 @@ export const labels = {
   // 섹션 제목
   sectionEducation: { ko: "학력", ja: "学歴", en: "Education" },
   sectionCerts: { ko: "자격·면허", ja: "資格・免許", en: "Licenses & Certifications" },
+  sectionPatents: { ko: "특허 출원", ja: "特許出願", en: "Patent Applications" },
+  patentNo: { ko: "출원번호", ja: "出願番号", en: "Application No." },
+  patentDate: { ko: "출원일", ja: "出願日", en: "Filed" },
+  patentInventor: { ko: "발명자로 참여", ja: "発明者として参加", en: "Co-inventor" },
   skillsSum: { ko: "화면부터 API·DB·배포까지 경험하며, 요구사항을 실제 서비스로 구현해 왔습니다.", ja: "画面からAPI・DB・デプロイまで経験し、要件を実際のサービスとして実装してきました。", en: "From UI to APIs, databases and deployment, I have turned requirements into real services." },
   sectionSkills: { ko: "사용 기술", ja: "技術", en: "Skills" },
 

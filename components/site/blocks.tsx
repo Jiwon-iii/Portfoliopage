@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Marked } from "./marked"
 import { Shot } from "./shot"
 import { label, pickLang, type Lang } from "@/lib/i18n"
-import type { HistoryItem, SiteData } from "@/lib/site-content"
+import type { HistoryItem, PatentItem, SiteData } from "@/lib/site-content"
 
 /** 大切にしていること 3칸 (메인·私について 공통). */
 export function Values({ data, lang, flush }: { data: SiteData; lang: Lang; flush?: boolean }) {
@@ -62,6 +62,24 @@ export function History({ items }: { items: HistoryItem[] }) {
         </li>
       ))}
     </ol>
+  )
+}
+
+/** 特許出願 카드 (概要・沿革 · 루플 상세 공통). 사진 = 출원번호통지서. */
+export function Patents({ items, lang }: { items: PatentItem[]; lang: Lang }) {
+  return (
+    <div className="patents">
+      {items.map((p) => (
+        <div key={p.no} className="svc">
+          <Shot image={{ url: p.image, alt: p.title }} alt={p.title} className="contain" sizes="(max-width: 860px) 100vw, 50vw" />
+          <div className="cb">
+            <span className="no">{label("patentNo", lang)} {p.no}</span>
+            <h3>{p.title}</h3>
+            <p>{label("patentDate", lang)} {p.date}・{label("patentInventor", lang)}</p>
+          </div>
+        </div>
+      ))}
+    </div>
   )
 }
 

@@ -158,6 +158,27 @@ const CERTIFICATIONS: { date: string; name: ReturnType<typeof t>; kind: ReturnTy
   { date: "2026.08", name: t("일본어능력시험(JLPT) N2", "日本語能力試験（JLPT）N2"), kind: t("어학", "語学") },
 ]
 
+// ponytail: 특허도 자격증처럼 코드에 둠 (루플 프로젝트 출원 2건). 늘어나면 어드민 컬렉션으로.
+// 사진 = 출원번호통지서 윗부분. 접수번호·DAS접근코드·출원인 고객번호·대리인번호는 가림.
+const LOOPLE_WORK_ID = "6a0eed15ffbb9d72a43255c0"
+const PATENTS = [
+  {
+    no: "10-2026-0168444", date: "2026.09.04", workId: LOOPLE_WORK_ID, image: "/images/patent-dp26-0064.jpg",
+    title: t("위치 기반 AI 상품 추천 및 구매 전환 관리 방법 및 시스템", "位置情報に基づくAI商品推薦および購買転換管理の方法とシステム"),
+  },
+  {
+    no: "10-2026-0168445", date: "2026.09.04", workId: LOOPLE_WORK_ID, image: "/images/patent-dp26-0065.jpg",
+    title: t("AI 기반 멀티모달 상품 등록 및 판매 운영 지원 방법 및 시스템", "AIによるマルチモーダル商品登録および販売運営支援の方法とシステム"),
+  },
+]
+
+export type PatentItem = { no: string; date: string; title: string; image: string }
+
+/** 特許出願 — workId 를 주면 그 프로젝트 것만. */
+export function patentItems(lang: Lang, workId?: string): PatentItem[] {
+  return PATENTS.filter((p) => !workId || p.workId === workId).map((p) => ({ no: p.no, date: p.date, image: p.image, title: pickLang(p.title, lang) }))
+}
+
 /** 技術 — 어드민 「기술」을 묶음(Frontend · Backend · …) 순서로. 빈 묶음은 뺌. */
 export function skillGroups(skills: Skill[], lang: Lang) {
   return skillCategory.options
@@ -188,6 +209,11 @@ export function historyItems(data: SiteData, lang: Lang): HistoryItem[] {
       title: pickLang(e.title, lang),
       sub: [pickLang(e.orgName, lang), range(e.period)].filter(Boolean).join(" "),
     })),
+    {
+      date: PATENTS[0].date.slice(0, 7),
+      title: pickLang(t(`특허 출원 ${PATENTS.length}건 (발명자로 참여)`, `特許出願 ${PATENTS.length}件（発明者として参加）`), lang),
+      sub: pickLang(t("위치 기반 AI 상품 추천 · AI 멀티모달 상품 등록", "位置情報によるAI商品推薦・AIマルチモーダル商品登録"), lang),
+    },
   ]
   return items.sort((a, b) => a.date.localeCompare(b.date))
 }

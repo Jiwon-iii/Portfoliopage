@@ -217,6 +217,7 @@ table.ov { width: 100%; border-collapse: collapse; font-size: 14.5px; border-rad
 /* ── 실적 목록 · 상세 ── */
 .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 48px 0 8px; }
 .gal .shot { aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: var(--r); }
+.patents { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .dsec { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 40px 0; border-top: 1px solid var(--line); }
 .dsec h2 { font-size: 20px; font-weight: 700; }
 .rich { font-size: 15px; line-height: 2; color: var(--ink2); }
@@ -274,7 +275,7 @@ table.ov { width: 100%; border-collapse: collapse; font-size: 14.5px; border-rad
   .hero h1 { font-size: 36px; }
   .sh h2 { font-size: 28px; }
   .stmt { font-size: 24px; }
-  .hero-visual, .news .wrap, .values, .grid3, .msg, .prof, .cta .wrap, .gf .cols, .srow, .gal, .dsec, .ccards, .pt.has-img .wrap, .cols2 { grid-template-columns: 1fr; }
+  .hero-visual, .news .wrap, .values, .grid3, .msg, .prof, .cta .wrap, .gf .cols, .srow, .gal, .patents, .dsec, .ccards, .pt.has-img .wrap, .cols2 { grid-template-columns: 1fr; }
   .nums .wrap { grid-template-columns: 1fr 1fr; }
   .num { padding: 32px 16px; }
   .num:nth-child(odd) { border-left: 0; padding-left: 0; }

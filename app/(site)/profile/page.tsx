@@ -2,10 +2,10 @@ import type { Metadata } from "next"
 import { PageHead } from "@/components/site/page-head"
 import { HistoryArt } from "@/components/site/banner-art"
 import { SectionHead } from "@/components/site/section-head"
-import { OverviewTable, History, CtaBand } from "@/components/site/blocks"
+import { OverviewTable, History, Patents, CtaBand } from "@/components/site/blocks"
 import { getSiteLang } from "@/lib/site-lang"
 import { label } from "@/lib/i18n"
-import { loadSite, historyItems, overviewRows, certItems, skillGroups } from "@/lib/site-content"
+import { loadSite, historyItems, overviewRows, certItems, patentItems, skillGroups } from "@/lib/site-content"
 
 export const dynamic = "force-dynamic"
 
@@ -43,8 +43,14 @@ export default async function ProfilePage() {
           </div>
         </div>
       </section>
-      {skills.length > 0 && (
       <section className="sec">
+        <div className="wrap">
+          <SectionHead en="PATENTS" title={L("sectionPatents")} />
+          <Patents items={patentItems(lang)} lang={lang} />
+        </div>
+      </section>
+      {skills.length > 0 && (
+      <section className="sec alt">
         <div className="wrap">
           <SectionHead en="SKILLS" title={L("sectionSkills")} />
           <dl className="skillrows">

@@ -5,10 +5,11 @@ import { ArrowUpRight, Lock } from "lucide-react"
 import { PageHead } from "@/components/site/page-head"
 import { Shot } from "@/components/site/shot"
 import { RichText } from "@/components/site/rich-text"
-import { OverviewTable, CtaBand } from "@/components/site/blocks"
+import { OverviewTable, Patents, CtaBand } from "@/components/site/blocks"
 import { getSiteLang } from "@/lib/site-lang"
 import { label, pickLang } from "@/lib/i18n"
 import { getWorkById } from "@/lib/repo/works"
+import { patentItems } from "@/lib/site-content"
 
 export const dynamic = "force-dynamic"
 
@@ -30,6 +31,7 @@ export default async function WorkPage({ params }: Props) {
   const sections = work.sections
     .map((s) => ({ title: pickLang(s.title, lang), body: pickLang(s.body, lang) }))
     .filter((s) => s.title || s.body)
+  const patents = patentItems(lang, work._id)
   const meta: [string, string][] = [
     [L("status"), work.status === "in-progress" ? L("inProgress") : L("completed")],
     [L("year"), work.year ? String(work.year) : ""],
@@ -75,6 +77,13 @@ export default async function WorkPage({ params }: Props) {
               {s.body && <RichText text={s.body} />}
             </div>
           ))}
+
+          {patents.length > 0 && (
+            <div className="dsec">
+              <h2>{L("sectionPatents")}</h2>
+              <Patents items={patents} lang={lang} />
+            </div>
+          )}
 
           <p style={{ marginTop: 32 }}><Link className="more" href="/works">{L("backToWorks")}</Link></p>
         </div>
