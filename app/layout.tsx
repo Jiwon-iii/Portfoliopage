@@ -31,27 +31,33 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 })
 
+// 링크 미리보기(카톡·슬랙 등)는 쿠키가 없어 기본 언어인 일본어로 보임 → 문구도 일본어
+const TITLE = "シン・ジウォン｜フルスタックエンジニア"
+const DESCRIPTION =
+  "プログラムではなく、サービスを形にする。Next.js と AI でサービスを作るフルスタックエンジニアのポートフォリオです。"
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  // Vercel 에는 NEXT_PUBLIC_SITE_URL 이 없음 → 기본값이 localhost 면 미리보기 사진 주소가 깨짐
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://jiwonfolio.vercel.app"),
   title: {
-    default: "신지원 / Shin Jiwon — Portfolio",
-    template: "%s · 신지원",
+    default: TITLE,
+    template: "%s｜シン・ジウォン",
   },
-  description: "Next.js로 풀스택 웹을 만들고, 거기에 AI를 자연스럽게 녹여내는 개발자.",
+  description: DESCRIPTION,
   authors: [{ name: "Shin Jiwon", url: "https://github.com/Jiwon-iii" }],
   creator: "Shin Jiwon",
-  keywords: ["신지원", "Shin Jiwon", "포트폴리오", "Next.js", "AI", "풀스택", "Portfolio"],
+  keywords: ["シン・ジウォン", "신지원", "Shin Jiwon", "ポートフォリオ", "フルスタックエンジニア", "Next.js", "AI", "Portfolio"],
   openGraph: {
     type: "website",
     locale: "ja_JP",
-    siteName: "신지원 Portfolio",
-    title: "신지원 / Shin Jiwon — Portfolio",
-    description: "Next.js로 풀스택 웹을 만들고, 거기에 AI를 자연스럽게 녹여내는 개발자.",
+    siteName: "Shin Jiwon Portfolio",
+    title: TITLE,
+    description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "신지원 / Shin Jiwon — Portfolio",
-    description: "Next.js로 풀스택 웹을 만들고, 거기에 AI를 자연스럽게 녹여내는 개발자.",
+    title: TITLE,
+    description: DESCRIPTION,
   },
   robots: { index: true, follow: true },
 }
