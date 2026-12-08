@@ -37,8 +37,8 @@ const DESCRIPTION =
   "プログラムではなく、サービスを形にする。Next.js と AI でサービスを作るフルスタックエンジニアのポートフォリオです。"
 
 export const metadata: Metadata = {
-  // Vercel 에는 NEXT_PUBLIC_SITE_URL 이 없음 → 기본값이 localhost 면 미리보기 사진 주소가 깨짐
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://jiwonfolio.vercel.app"),
+  // 환경변수로 받으면 Vercel 에 localhost 값이 들어가 있어 미리보기 사진 주소가 깨졌음 → 운영 주소 고정
+  metadataBase: new URL("https://jiwonfolio.vercel.app"),
   title: {
     default: TITLE,
     template: "%s｜シン・ジウォン",
